@@ -32,3 +32,31 @@ void tampilPalingBanyakDisimpan(addressLagu head)
         puts("Belum ada lagu yang disimpan.");
     }
 }
+
+/* I.S. Katalog dan daftar genre konsisten; U boleh NULL.
+   F.S. Menampilkan lagu yang belum disimpan dari genre lagu favorit U. */
+void rekomendasi(addressLagu head, addressGenre genres, addressUser U)
+{
+    addressLagu favorit = NULL;
+    for (addressUserFav F = U ? U->userFavAdd : NULL; F; F = F->next) {
+        if (!favorit || F->laguAdd->star > favorit->star) {
+            favorit = F->laguAdd;
+        }
+    }
+    if (!head || !favorit) {
+        puts("Simpan lagu untuk mendapatkan rekomendasi.");
+        return;
+    }
+    addressGenre g = findGenre(genres, favorit->genre);
+    printf("Rekomendasi genre %s\n", favorit->genre);
+    bool ada = false;
+    for (addressLaguRef ref = g ? g->LaguAdd : NULL; ref; ref = ref->next) {
+        if (!inPlaylist(U, ref->lagu->idLagu)) {
+            tampilLagu(ref->lagu);
+            ada = true;
+        }
+    }
+    if (!ada) {
+        puts("Belum ada lagu lain dalam genre tersebut.");
+    }
+}
