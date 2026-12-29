@@ -63,3 +63,14 @@ bool addUser(addressUser *head, addressUser U)
     *tautan = U;
     return true;
 }
+
+/* I.S. Daftar pengguna boleh kosong.
+   F.S. Mengembalikan jumlah pengguna. */
+size_t countUsers(addressUser head)
+{
+    size_t jumlah = 0;
+    for (addressUser U = head; U; U = U->nextUser) {
+        jumlah++;
+    }
+    return jumlah;
+}
