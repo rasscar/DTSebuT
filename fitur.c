@@ -164,3 +164,17 @@ void tampilPopulerBelumDisimpan(addressBST root, addressLagu head, addressUser U
 {
     tampilTopPutar(root, head, U);
 }
+
+/* I.S. A dan B boleh NULL.
+   F.S. Menampilkan lagu yang muncul di kedua playlist. */
+void tampilLaguSama(addressUser A, addressUser B)
+{
+    size_t jumlah = 0;
+    for (addressUserFav F = A ? A->userFavAdd : NULL; F; F = F->next) {
+        if (inPlaylist(B, F->laguAdd->idLagu)) {
+            tampilLagu(F->laguAdd);
+            jumlah++;
+        }
+    }
+    printf("Total lagu yang sama: %zu\n", jumlah);
+}
