@@ -60,3 +60,49 @@ void rekomendasi(addressLagu head, addressGenre genres, addressUser U)
         puts("Belum ada lagu lain dalam genre tersebut.");
     }
 }
+
+/* I.S. state valid dan 1 <= batas <= 0xffffffff.
+   F.S. Memperbarui state dan mengembalikan indeks acak pada [0, batas). */
+static size_t indeksAcak(unsigned long *state, size_t batas)
+{
+    const unsigned long maksimum = 0xffffffffUL;
+    const unsigned long ambang = maksimum - maksimum % (unsigned long)batas;
+    do {
+        *state = (1664525UL * *state + 1013904223UL) & maksimum;
+    } while (*state >= ambang);
+    return (size_t)(*state % (unsigned long)batas);
+}
+
+/* I.S. U boleh NULL. seed menentukan urutan acak.
+   F.S. Urutan acak ditampilkan dan tautan playlist tetap seperti semula. */
+void shufflePlaylist(addressUser U, unsigned int seed)
+{
+    size_t n = countPlaylist(U);
+    if (n < 2) {
+        tampilPlaylistUser(U);
+        return;
+    }
+
+    addressLagu *lagu = (addressLagu *)calloc(n, sizeof *lagu);
+    if (!lagu) {
+        puts("Memori untuk mengacak playlist tidak cukup.");
+        return;
+    }
+
+    size_t i = 0;
+    for (addressUserFav F = U->userFavAdd; F; F = F->next) {
+        lagu[i++] = F->laguAdd;
+    }
+    unsigned long state = seed;
+    for (size_t sisa = n; sisa > 1; sisa--) {
+        size_t j = indeksAcak(&state, sisa);
+        addressLagu tmp = lagu[sisa - 1];
+        lagu[sisa - 1] = lagu[j];
+        lagu[j] = tmp;
+    }
+    for (i = 0; i < n; i++) {
+        printf("%zu. ", i + 1);
+        tampilLagu(lagu[i]);
+    }
+    free(lagu);
+}
