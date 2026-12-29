@@ -44,3 +44,22 @@ addressUser createUser(int id, const char *username, const char *pass,
     }
     return U;
 }
+
+/* I.S. head valid dan U merupakan pengguna lepas milik pemanggil.
+   F.S. true jika U masuk di akhir daftar. Jika false, daftar tidak berubah. */
+bool addUser(addressUser *head, addressUser U)
+{
+    if (!U || U->nextUser || U->prevUser ||
+        findUser(*head, U->username) || findUserById(*head, U->userId)) {
+        return false;
+    }
+    addressUser *tautan = head;
+    addressUser sebelumnya = NULL;
+    while (*tautan) {
+        sebelumnya = *tautan;
+        tautan = &sebelumnya->nextUser;
+    }
+    U->prevUser = sebelumnya;
+    *tautan = U;
+    return true;
+}
