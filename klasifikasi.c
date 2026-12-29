@@ -40,3 +40,23 @@ addressPenyanyi findPenyanyi(addressPenyanyi head, const char *nama)
     }
     return head;
 }
+
+/* I.S. head valid dan nama berupa string berterminator NUL.
+   F.S. Mengembalikan penyanyi yang cocok, penyanyi baru di awal, atau NULL jika gagal. */
+addressPenyanyi addPenyanyi(addressPenyanyi *head, const char *nama)
+{
+    if (!teksValid(nama, MAX_STR)) {
+        return NULL;
+    }
+    addressPenyanyi p = findPenyanyi(*head, nama);
+    if (!p) {
+        p = (addressPenyanyi)malloc(sizeof *p);
+        if (p) {
+            strcpy(p->namaPenyanyi, nama);
+            p->laguAdd = NULL;
+            p->next = *head;
+            *head = p;
+        }
+    }
+    return p;
+}
