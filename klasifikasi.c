@@ -145,3 +145,26 @@ void tampilLaguByPenyanyi(addressPenyanyi head, const char *nama)
         puts("Penyanyi tidak ditemukan.");
     }
 }
+
+/* I.S. Daftar referensi boleh kosong.
+   F.S. Hanya node referensi yang dilepas. */
+static void freeRefs(addressLaguRef head)
+{
+    while (head) {
+        addressLaguRef lama = head;
+        head = lama->next;
+        free(lama);
+    }
+}
+
+/* I.S. head menunjuk ke daftar genre.
+   F.S. Genre dan referensinya dilepas. Lagu tetap hidup dan *head menjadi NULL. */
+void freeGenres(addressGenre *head)
+{
+    while (*head) {
+        addressGenre g = *head;
+        *head = g->next;
+        freeRefs(g->LaguAdd);
+        free(g);
+    }
+}
