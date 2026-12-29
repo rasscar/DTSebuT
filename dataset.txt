@@ -1,0 +1,28 @@
+# L|id|judul|penyanyi|genre|durasi_dalam_detik
+L|40|Lampu di Ujung Jalan|Ruang Sore|Indie Pop|214
+L|20|Cerita di Beranda|Lini Kota|Folk|182
+L|60|Riak Tengah Malam|Ruang Sore|Indie Pop|195
+L|10|Peta Langit|Garis Utara|Elektronik|245
+L|30|Langkah Kecil|Lini Kota|Folk|168
+L|50|Musim Kedua|Arunika|Indie Pop|231
+L|70|Kaca Kota|Garis Utara|Elektronik|260
+L|80|Bintang Siang|Arunika|Indie Pop|177
+
+# U|id|username|kata_sandi_demo|nama|tipe
+U|1|ana|demo-ana|Ana Putri|Free
+U|2|bima|demo-bima|Bima Pratama|Premium
+U|3|citra|demo-citra|Citra Laras|Free
+U|4|dimas|demo-dimas|Dimas Ramadhan|Free
+
+# P|username|id_lagu
+P|ana|40
+P|ana|20
+P|ana|60
+P|bima|40
+P|bima|50
+P|bima|60
+P|citra|20
+P|citra|30
+P|citra|80
+P|dimas|10
+P|dimas|70
