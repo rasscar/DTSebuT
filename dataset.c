@@ -66,3 +66,67 @@ static bool muatRelasi(char *kolom[], Koleksi *koleksi)
     addressLagu L = findLagu(koleksi->lagu, id);
     return addToFav(U, L);
 }
+
+/* I.S. baris dapat ditulis dan koleksi valid.
+   F.S. Menambahkan satu record L, U, atau P yang valid. */
+static bool muatRecord(char *baris, Koleksi *koleksi)
+{
+    char *kolom[6];
+    size_t jumlah = pisahkanKolom(baris, kolom, sizeof kolom / sizeof kolom[0]);
+    if (jumlah == 6 && strcmp(kolom[0], "L") == 0) {
+        return muatLagu(kolom, koleksi);
+    }
+    if (jumlah == 6 && strcmp(kolom[0], "U") == 0) {
+        return muatUser(kolom, koleksi);
+    }
+    if (jumlah == 3 && strcmp(kolom[0], "P") == 0) {
+        return muatRelasi(kolom, koleksi);
+    }
+    return false;
+}
+
+/* I.S. path valid dan koleksi telah diinisialisasi.
+   F.S. Baris valid dimuat; true jika file selesai dibaca. Baris yang ditolak dilaporkan. */
+bool muatDataset(const char *path, Koleksi *koleksi)
+{
+    FILE *file = fopen(path, "r");
+    if (!file) {
+        fprintf(stderr, "Dataset tidak bisa dibuka: %s\n", path);
+        return false;
+    }
+
+    char baris[4 * MAX_STR];
+    size_t nomor = 0;
+    size_t dimuat = 0;
+    size_t ditolak = 0;
+    StatusBaris status = bacaBaris(file, baris, sizeof baris);
+    while (status != BARIS_BERHENTI) {
+        nomor++;
+        if (status == BARIS_PANJANG) {
+            fprintf(stderr, "%s baris %zu: terlalu panjang.\n", path, nomor);
+            ditolak++;
+        } else {
+            char *awal = baris + strspn(baris, " \t");
+            if (*awal && *awal != '#') {
+                if (muatRecord(awal, koleksi)) {
+                    dimuat++;
+                } else {
+                    fprintf(stderr, "%s baris %zu: record ditolak.\n", path, nomor);
+                    ditolak++;
+                }
+            }
+        }
+        status = bacaBaris(file, baris, sizeof baris);
+    }
+
+    bool berhasil = !ferror(file);
+    if (fclose(file) != 0) {
+        berhasil = false;
+    }
+    if (berhasil) {
+        printf("Dataset: %zu record dimuat, %zu ditolak.\n", dimuat, ditolak);
+    } else {
+        fprintf(stderr, "Gagal membaca dataset: %s\n", path);
+    }
+    return berhasil;
+}
