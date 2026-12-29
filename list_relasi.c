@@ -62,3 +62,14 @@ bool removeFromFav(addressUser U, int id)
     free(F);
     return true;
 }
+
+/* I.S. U boleh NULL.
+   F.S. Mengembalikan jumlah relasi pada playlist U. */
+size_t countPlaylist(addressUser U)
+{
+    size_t jumlah = 0;
+    for (addressUserFav F = U ? U->userFavAdd : NULL; F; F = F->next) {
+        jumlah++;
+    }
+    return jumlah;
+}
