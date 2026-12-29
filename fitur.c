@@ -157,3 +157,10 @@ void tampilTrending5(addressBST root, addressLagu head)
 {
     tampilTopPutar(root, head, NULL);
 }
+
+/* I.S. root dan head menggambarkan katalog yang sama; U boleh NULL.
+   F.S. Menampilkan sampai lima lagu populer yang belum disimpan oleh U. */
+void tampilPopulerBelumDisimpan(addressBST root, addressLagu head, addressUser U)
+{
+    tampilTopPutar(root, head, U);
+}
