@@ -73,3 +73,14 @@ size_t countPlaylist(addressUser U)
     }
     return jumlah;
 }
+
+/* I.S. U boleh NULL dan durasi lagu dinyatakan dalam detik.
+   F.S. Mengembalikan total detik playlist atau 0 untuk playlist kosong. */
+long long totalDurasiPlaylist(addressUser U)
+{
+    long long total = 0;
+    for (addressUserFav F = U ? U->userFavAdd : NULL; F; F = F->next) {
+        total += F->laguAdd->durasi;
+    }
+    return total;
+}
