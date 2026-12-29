@@ -40,3 +40,21 @@ bool teksValid(const char *teks, size_t kapasitas)
     return teks && strlen(teks) < kapasitas &&
            teks[strspn(teks, " \t\r\n")] != '\0';
 }
+
+/* I.S. teks dan nilai valid, dengan 0 <= min <= max.
+   F.S. Menyimpan bilangan desimal dalam rentang jika valid. */
+bool parseInt(const char *teks, int min, int max, int *nilai)
+{
+    const char *awal = teks + strspn(teks, " \t");
+    if (*awal < '0' || *awal > '9') {
+        return false;
+    }
+    char *akhir = NULL;
+    unsigned long hasil = strtoul(awal, &akhir, 10);
+    akhir += strspn(akhir, " \t");
+    if (*akhir != '\0' || hasil < (unsigned long)min || hasil > (unsigned long)max) {
+        return false;
+    }
+    *nilai = (int)hasil;
+    return true;
+}
