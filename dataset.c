@@ -53,3 +53,16 @@ static bool muatUser(char *kolom[], Koleksi *koleksi)
     }
     return true;
 }
+
+/* I.S. kolom memuat tiga field relasi dan koleksi valid.
+   F.S. Jika pengguna serta lagu sudah ada, relasi baru ditambahkan. */
+static bool muatRelasi(char *kolom[], Koleksi *koleksi)
+{
+    int id;
+    if (!parseInt(kolom[2], 1, MAX_NILAI_INT, &id)) {
+        return false;
+    }
+    addressUser U = findUser(koleksi->users, kolom[1]);
+    addressLagu L = findLagu(koleksi->lagu, id);
+    return addToFav(U, L);
+}
