@@ -74,3 +74,13 @@ size_t countUsers(addressUser head)
     }
     return jumlah;
 }
+
+/* I.S. Daftar pengguna boleh kosong.
+   F.S. Menampilkan data pengguna dan jumlahnya tanpa menampilkan kata sandi. */
+void tampilUserAll(addressUser head)
+{
+    printf("Jumlah pengguna: %zu\n", countUsers(head));
+    for (addressUser U = head; U; U = U->nextUser) {
+        printf("[%d] %s (%s) | %s\n", U->userId, U->nama, U->username, U->tipeAkun);
+    }
+}
