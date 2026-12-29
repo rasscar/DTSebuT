@@ -60,3 +60,17 @@ addressPenyanyi addPenyanyi(addressPenyanyi *head, const char *nama)
     }
     return p;
 }
+
+/* I.S. head valid dan L menunjuk ke lagu yang masih hidup.
+   F.S. Referensi baru berada di awal daftar jika berhasil. */
+bool addLaguRef(addressLaguRef *head, addressLagu L)
+{
+    addressLaguRef ref = (addressLaguRef)malloc(sizeof *ref);
+    if (!ref) {
+        return false;
+    }
+    ref->lagu = L;
+    ref->next = *head;
+    *head = ref;
+    return true;
+}
