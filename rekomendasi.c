@@ -44,3 +44,38 @@ void getPenyanyiDominan(addressUser U, char *out)
 {
     nilaiDominan(U, out, false);
 }
+
+/* I.S. top menampung maxN pengguna, nTop valid dan 0 <= maxN <= MAX_USERS.
+   F.S. top berisi pengguna lain dengan irisan positif, terurut dari irisan terbesar. */
+void getTopUsers(addressUser head, addressUser active, addressUser top[],
+                 int *nTop, int maxN)
+{
+    size_t nilai[MAX_USERS];
+    *nTop = 0;
+    if (!active || maxN <= 0 || maxN > MAX_USERS) {
+        return;
+    }
+
+    for (addressUser U = head; U; U = U->nextUser) {
+        size_t irisan = U == active ? 0 : countIntersection(active, U);
+        if (irisan > 0) {
+            int posisi = 0;
+            while (posisi < *nTop &&
+                   (nilai[posisi] > irisan ||
+                    (nilai[posisi] == irisan && top[posisi]->userId < U->userId))) {
+                posisi++;
+            }
+            if (posisi < maxN) {
+                if (*nTop < maxN) {
+                    (*nTop)++;
+                }
+                for (int i = *nTop - 1; i > posisi; i--) {
+                    top[i] = top[i - 1];
+                    nilai[i] = nilai[i - 1];
+                }
+                top[posisi] = U;
+                nilai[posisi] = irisan;
+            }
+        }
+    }
+}
