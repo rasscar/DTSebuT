@@ -79,3 +79,16 @@ void getTopUsers(addressUser head, addressUser active, addressUser top[],
         }
     }
 }
+
+/* I.S. L valid dan top memuat nTop pengguna.
+   F.S. Mengembalikan jumlah pengguna di top yang menyimpan L. */
+int countSavedByTop(addressLagu L, addressUser top[], int nTop)
+{
+    int jumlah = 0;
+    for (int i = 0; i < nTop; i++) {
+        if (inPlaylist(top[i], L->idLagu)) {
+            jumlah++;
+        }
+    }
+    return jumlah;
+}
