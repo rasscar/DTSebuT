@@ -74,3 +74,18 @@ bool bacaTeks(const char *prompt, char *out, size_t kapasitas)
     }
     return status == BARIS_OK;
 }
+
+/* I.S. prompt dan nilai valid dengan 0 <= min <= max.
+   F.S. Membaca bilangan dalam rentang dari stdin dan melaporkan hasilnya. */
+bool bacaInt(const char *prompt, int min, int max, int *nilai)
+{
+    char buffer[MAX_STR];
+    if (!bacaTeks(prompt, buffer, sizeof buffer)) {
+        return false;
+    }
+    if (!parseInt(buffer, min, max, nilai)) {
+        printf("Masukkan angka antara %d dan %d.\n", min, max);
+        return false;
+    }
+    return true;
+}
