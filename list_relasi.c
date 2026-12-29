@@ -10,3 +10,30 @@ bool inPlaylist(addressUser U, int id)
     }
     return F != NULL;
 }
+
+/* I.S. U dan L menunjuk ke pengguna dan lagu yang valid.
+   F.S. Jika berhasil, relasi masuk di akhir dan star naik satu. */
+bool addToFav(addressUser U, addressLagu L)
+{
+    if (!U || !L || L->star == MAX_NILAI_INT || inPlaylist(U, L->idLagu)) {
+        return false;
+    }
+
+    addressUserFav F = (addressUserFav)malloc(sizeof *F);
+    if (!F) {
+        return false;
+    }
+
+    addressUserFav *tautan = &U->userFavAdd;
+    addressUserFav sebelumnya = NULL;
+    while (*tautan) {
+        sebelumnya = *tautan;
+        tautan = &sebelumnya->next;
+    }
+    F->laguAdd = L;
+    F->prev = sebelumnya;
+    F->next = NULL;
+    *tautan = F;
+    L->star++;
+    return true;
+}
