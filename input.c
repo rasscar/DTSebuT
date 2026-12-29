@@ -58,3 +58,19 @@ bool parseInt(const char *teks, int min, int max, int *nilai)
     *nilai = (int)hasil;
     return true;
 }
+
+/* I.S. prompt valid. out punya ruang sesuai dengan kapasitas.
+   F.S. Membaca teks dari stdin dan melaporkan apakah isinya valid. */
+bool bacaTeks(const char *prompt, char *out, size_t kapasitas)
+{
+    fputs(prompt, stdout);
+    fflush(stdout);
+    StatusBaris status = bacaBaris(stdin, out, kapasitas);
+    if (status == BARIS_PANJANG) {
+        puts("Input terlalu panjang.");
+    } else if (status == BARIS_OK && !teksValid(out, kapasitas)) {
+        puts("Input tidak boleh kosong.");
+        return false;
+    }
+    return status == BARIS_OK;
+}
