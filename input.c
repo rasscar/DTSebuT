@@ -1,5 +1,38 @@
 #include "input.h"
 
+/* I.S. stream valid dan kapasitas out antara 2 dan MAX_NILAI_INT byte.
+   F.S. Membaca satu baris tanpa akhir LF/CRLF, atau melaporkan panjang/akhir input. */
+StatusBaris bacaBaris(FILE *stream, char *out, size_t kapasitas)
+{
+    if (!fgets(out, (int)kapasitas, stream)) {
+        return BARIS_BERHENTI;
+    }
+
+    size_t akhir = strlen(out);
+    if (akhir > 0 && out[akhir - 1] == '\n') {
+        akhir--;
+    } else if (!feof(stream)) {
+        int karakter = fgetc(stream);
+        if (karakter == '\r') {
+            karakter = fgetc(stream);
+        }
+        if (karakter != '\n' && karakter != EOF) {
+            while (karakter != '\n' && karakter != EOF) {
+                karakter = fgetc(stream);
+            }
+            return BARIS_PANJANG;
+        }
+    }
+    if (ferror(stream)) {
+        return BARIS_BERHENTI;
+    }
+    if (akhir > 0 && out[akhir - 1] == '\r') {
+        akhir--;
+    }
+    out[akhir] = '\0';
+    return BARIS_OK;
+}
+
 /* I.S. teks berupa string berterminator NUL atau NULL.
    F.S. true jika teks tidak kosong, tidak hanya spasi, dan muat di kapasitas. */
 bool teksValid(const char *teks, size_t kapasitas)
