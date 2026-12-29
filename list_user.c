@@ -10,3 +10,13 @@ addressUser findUser(addressUser head, const char *username)
     }
     return head;
 }
+
+/* I.S. Daftar pengguna boleh kosong dan id berisi ID pengguna.
+   F.S. Mengembalikan pengguna dengan ID tersebut atau NULL. */
+addressUser findUserById(addressUser head, int id)
+{
+    while (head && head->userId != id) {
+        head = head->nextUser;
+    }
+    return head;
+}
