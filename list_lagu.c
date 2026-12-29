@@ -35,6 +35,60 @@ addressLagu createLagu(int id, const char *judul, const char *penyanyi,
     return L;
 }
 
+/* I.S. Semua head dan root valid. L merupakan lagu lepas milik pemanggil.
+   F.S. true jika L masuk ke katalog dan kedua indeks; jika false, data tidak berubah. */
+bool addLagu(addressLagu *head, addressBST *root, addressGenre *genres,
+             addressPenyanyi *penyanyi, addressLagu L)
+{
+    if (!L || L->nextLagu || L->nodeRating || bstSearch(*root, L->idLagu)) {
+        return false;
+    }
+
+    addressGenre genreBaru = NULL;
+    addressPenyanyi penyanyiBaru = NULL;
+    addressLaguRef refGenre = NULL;
+    addressLaguRef refPenyanyi = NULL;
+    addressGenre g = findGenre(*genres, L->genre);
+    addressPenyanyi p = findPenyanyi(*penyanyi, L->penyanyi);
+
+    if (!g) {
+        g = addGenre(&genreBaru, L->genre);
+    }
+    if (!p) {
+        p = addPenyanyi(&penyanyiBaru, L->penyanyi);
+    }
+    if (g && p && addLaguRef(&refGenre, L) && addLaguRef(&refPenyanyi, L)) {
+        *root = bstInsert(*root, L);
+    }
+    if (!L->nodeRating) {
+        free(refGenre);
+        free(refPenyanyi);
+        free(genreBaru);
+        free(penyanyiBaru);
+        return false;
+    }
+
+    refGenre->next = g->LaguAdd;
+    g->LaguAdd = refGenre;
+    refPenyanyi->next = p->laguAdd;
+    p->laguAdd = refPenyanyi;
+    if (genreBaru) {
+        genreBaru->next = *genres;
+        *genres = genreBaru;
+    }
+    if (penyanyiBaru) {
+        penyanyiBaru->next = *penyanyi;
+        *penyanyi = penyanyiBaru;
+    }
+
+    addressLagu *akhir = head;
+    while (*akhir) {
+        akhir = &(*akhir)->nextLagu;
+    }
+    *akhir = L;
+    return true;
+}
+
 /* I.S. Katalog boleh kosong.
    F.S. Mengembalikan jumlah lagu. */
 size_t countLagu(addressLagu head)
