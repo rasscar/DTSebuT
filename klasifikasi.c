@@ -74,3 +74,26 @@ bool addLaguRef(addressLaguRef *head, addressLagu L)
     *head = ref;
     return true;
 }
+
+/* I.S. Daftar referensi boleh kosong.
+   F.S. Mengembalikan jumlah referensi. */
+static size_t countRefs(addressLaguRef head)
+{
+    size_t jumlah = 0;
+    for (addressLaguRef ref = head; ref; ref = ref->next) {
+        jumlah++;
+    }
+    return jumlah;
+}
+
+/* I.S. Daftar genre boleh kosong.
+   F.S. Daftar genre dan jumlah lagu per genre ditampilkan. */
+void tampilGenre(addressGenre head)
+{
+    if (!head) {
+        puts("Daftar genre kosong.");
+    }
+    for (addressGenre g = head; g; g = g->next) {
+        printf("%s (%zu lagu)\n", g->namaGenre, countRefs(g->LaguAdd));
+    }
+}
