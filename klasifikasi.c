@@ -10,3 +10,23 @@ addressGenre findGenre(addressGenre head, const char *nama)
     }
     return head;
 }
+
+/* I.S. head valid dan nama berupa string berterminator NUL.
+   F.S. Mengembalikan genre yang cocok, genre baru di awal, atau NULL jika gagal. */
+addressGenre addGenre(addressGenre *head, const char *nama)
+{
+    if (!teksValid(nama, MAX_SHORT)) {
+        return NULL;
+    }
+    addressGenre g = findGenre(*head, nama);
+    if (!g) {
+        g = (addressGenre)malloc(sizeof *g);
+        if (g) {
+            strcpy(g->namaGenre, nama);
+            g->LaguAdd = NULL;
+            g->next = *head;
+            *head = g;
+        }
+    }
+    return g;
+}
