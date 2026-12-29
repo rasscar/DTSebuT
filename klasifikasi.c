@@ -133,3 +133,15 @@ void tampilLaguByGenre(addressGenre head, const char *nama)
         puts("Genre tidak ditemukan.");
     }
 }
+
+/* I.S. Daftar penyanyi boleh kosong dan nama valid.
+   F.S. Lagu milik penyanyi atau pesan pencarian ditampilkan. */
+void tampilLaguByPenyanyi(addressPenyanyi head, const char *nama)
+{
+    addressPenyanyi p = findPenyanyi(head, nama);
+    if (p) {
+        tampilRefs(p->laguAdd);
+    } else {
+        puts("Penyanyi tidak ditemukan.");
+    }
+}
