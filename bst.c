@@ -49,3 +49,14 @@ void collectBST(addressBST root, addressBST *arr, size_t *n)
         collectBST(root->right, arr, n);
     }
 }
+
+/* I.S. root boleh NULL.
+   F.S. Menampilkan isi BST menurut urutan ID. */
+void bstInorder(addressBST root)
+{
+    if (root) {
+        bstInorder(root->left);
+        tampilLagu(root->lagu);
+        bstInorder(root->right);
+    }
+}
