@@ -106,3 +106,54 @@ void shufflePlaylist(addressUser U, unsigned int seed)
     }
     free(lagu);
 }
+
+/* I.S. a dan b menunjuk pada elemen array addressBST.
+   F.S. Membandingkan jumlah putar menurun, lalu ID lagu menaik. */
+static int bandingBST(const void *a, const void *b)
+{
+    addressBST A = *(const addressBST *)a;
+    addressBST B = *(const addressBST *)b;
+    if (A->jumlahDiputar != B->jumlahDiputar) {
+        return A->jumlahDiputar > B->jumlahDiputar ? -1 : 1;
+    }
+    return (A->idLagu > B->idLagu) - (A->idLagu < B->idLagu);
+}
+
+/* I.S. root dan head menggambarkan katalog yang sama. U boleh NULL.
+   F.S. Menampilkan paling banyak lima lagu yang belum disimpan oleh U. */
+static void tampilTopPutar(addressBST root, addressLagu head, addressUser U)
+{
+    size_t n = countLagu(head);
+    if (n == 0) {
+        puts("Katalog lagu kosong.");
+        return;
+    }
+    addressBST *nodes = (addressBST *)calloc(n, sizeof *nodes);
+    if (!nodes) {
+        puts("Memori untuk menampilkan trending tidak cukup.");
+        return;
+    }
+
+    size_t jumlahNode = 0;
+    collectBST(root, nodes, &jumlahNode);
+    qsort(nodes, jumlahNode, sizeof *nodes, bandingBST);
+    size_t tampil = 0;
+    for (size_t i = 0; i < jumlahNode && tampil < 5; i++) {
+        if (!inPlaylist(U, nodes[i]->idLagu)) {
+            tampil++;
+            printf("%zu. ", tampil);
+            tampilLagu(nodes[i]->lagu);
+        }
+    }
+    if (tampil == 0) {
+        puts("Tidak ada lagu lain di katalog.");
+    }
+    free(nodes);
+}
+
+/* I.S. root dan head menggambarkan katalog yang sama.
+   F.S. Menampilkan paling banyak lima lagu menurut jumlah putar. */
+void tampilTrending5(addressBST root, addressLagu head)
+{
+    tampilTopPutar(root, head, NULL);
+}
