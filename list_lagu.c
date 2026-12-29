@@ -45,3 +45,12 @@ size_t countLagu(addressLagu head)
     }
     return jumlah;
 }
+
+/* I.S. L valid.
+   F.S. Satu baris detail lagu ditampilkan. */
+void tampilLagu(addressLagu L)
+{
+    printf("[%d] %s - %s | %s | %d:%02d | disimpan %d | diputar %d\n",
+           L->idLagu, L->judul, L->penyanyi, L->genre, L->durasi / 60,
+           L->durasi % 60, L->star, L->nodeRating ? L->nodeRating->jumlahDiputar : 0);
+}
