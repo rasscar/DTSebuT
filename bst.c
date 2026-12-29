@@ -60,3 +60,16 @@ void bstInorder(addressBST root)
         bstInorder(root->right);
     }
 }
+
+/* I.S. root valid dan lagu yang dirujuk tiap node masih hidup.
+   F.S. Semua node BST dilepas, nodeRating dikosongkan, dan *root menjadi NULL. */
+void freeBST(addressBST *root)
+{
+    if (*root) {
+        freeBST(&(*root)->left);
+        freeBST(&(*root)->right);
+        (*root)->lagu->nodeRating = NULL;
+        free(*root);
+        *root = NULL;
+    }
+}
