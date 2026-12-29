@@ -30,3 +30,13 @@ addressGenre addGenre(addressGenre *head, const char *nama)
     }
     return g;
 }
+
+/* I.S. Daftar penyanyi boleh kosong dan nama valid.
+   F.S. Mengembalikan penyanyi yang cocok atau NULL. */
+addressPenyanyi findPenyanyi(addressPenyanyi head, const char *nama)
+{
+    while (head && strcmp(head->namaPenyanyi, nama) != 0) {
+        head = head->next;
+    }
+    return head;
+}
