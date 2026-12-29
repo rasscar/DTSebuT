@@ -92,3 +92,74 @@ int countSavedByTop(addressLagu L, addressUser top[], int nTop)
     }
     return jumlah;
 }
+
+/* I.S. a dan b menunjuk pada elemen array Kandidat.
+   F.S. Membandingkan skor menurun, lalu ID lagu menaik. */
+static int bandingKandidat(const void *a, const void *b)
+{
+    const Kandidat *A = (const Kandidat *)a;
+    const Kandidat *B = (const Kandidat *)b;
+    if (A->skor != B->skor) {
+        return A->skor > B->skor ? -1 : 1;
+    }
+    return (A->lagu->idLagu > B->lagu->idLagu) - (A->lagu->idLagu < B->lagu->idLagu);
+}
+
+/* I.S. Kepala daftar lagu dan pengguna boleh NULL; U boleh NULL.
+   F.S. Menampilkan maksimal sepuluh rekomendasi beserta rincian skor. */
+void rekomendasiBerbobot(addressLagu laguHead, addressUser userHead, addressUser U)
+{
+    if (!U || !U->userFavAdd) {
+        puts("Simpan lagu untuk mendapatkan rekomendasi berbobot.");
+        return;
+    }
+
+    addressUser top[10];
+    int nTop;
+    getTopUsers(userHead, U, top, &nTop, 10);
+    if (nTop == 0 || !laguHead) {
+        puts("Belum ada pengguna lain dengan playlist yang mirip.");
+        return;
+    }
+
+    char genre[MAX_STR], penyanyi[MAX_STR];
+    getGenreDominan(U, genre);
+    getPenyanyiDominan(U, penyanyi);
+    Kandidat *calon = (Kandidat *)calloc(countLagu(laguHead), sizeof *calon);
+    if (!calon) {
+        puts("Memori untuk membuat rekomendasi tidak cukup.");
+        return;
+    }
+
+    size_t n = 0;
+    for (addressLagu L = laguHead; L; L = L->nextLagu) {
+        if (!inPlaylist(U, L->idLagu)) {
+            int ir = countSavedByTop(L, top, nTop);
+            if (ir > 0) {
+                bool gm = strcmp(L->genre, genre) == 0;
+                bool pm = strcmp(L->penyanyi, penyanyi) == 0;
+                double skor = (30 * gm + 20 * pm + ((double)L->star + 5) * ir) / 10.0;
+                calon[n].lagu = L;
+                calon[n].skor = skor;
+                calon[n].genreSama = gm;
+                calon[n].penyanyiSama = pm;
+                calon[n].disimpanTop = ir;
+                n++;
+            }
+        }
+    }
+
+    qsort(calon, n, sizeof *calon, bandingKandidat);
+    if (n == 0) {
+        puts("Belum ada lagu baru dari pengguna yang mirip.");
+    }
+    for (size_t i = 0; i < n && i < 10; i++) {
+        const Kandidat *k = &calon[i];
+        printf("%zu. [%d] %s - %s | skor %.2f | genre sama: %s | penyanyi sama: %s"
+               " | disimpan: %d dari %d pengguna teratas\n",
+               i + 1, k->lagu->idLagu, k->lagu->judul, k->lagu->penyanyi, k->skor,
+               k->genreSama ? "ya" : "tidak", k->penyanyiSama ? "ya" : "tidak",
+               k->disimpanTop, nTop);
+    }
+    free(calon);
+}
