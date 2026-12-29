@@ -84,3 +84,20 @@ long long totalDurasiPlaylist(addressUser U)
     }
     return total;
 }
+
+/* I.S. U boleh NULL.
+   F.S. Menampilkan urutan playlist dan total durasi dalam menit serta detik. */
+void tampilPlaylistUser(addressUser U)
+{
+    addressUserFav awal = U ? U->userFavAdd : NULL;
+    if (!awal) {
+        puts("Playlist kosong.");
+    }
+    size_t nomor = 1;
+    for (addressUserFav F = awal; F; F = F->next) {
+        printf("%zu. ", nomor++);
+        tampilLagu(F->laguAdd);
+    }
+    long long detik = totalDurasiPlaylist(U);
+    printf("Total durasi: %lld:%02lld\n", detik / 60, detik % 60);
+}
