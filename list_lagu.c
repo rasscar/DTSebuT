@@ -54,3 +54,15 @@ void tampilLagu(addressLagu L)
            L->idLagu, L->judul, L->penyanyi, L->genre, L->durasi / 60,
            L->durasi % 60, L->star, L->nodeRating ? L->nodeRating->jumlahDiputar : 0);
 }
+
+/* I.S. Katalog boleh kosong.
+   F.S. Seluruh lagu tampil sesuai urutan penambahan. */
+void tampilLaguAll(addressLagu head)
+{
+    if (!head) {
+        puts("Katalog lagu kosong.");
+    }
+    for (addressLagu L = head; L; L = L->nextLagu) {
+        tampilLagu(L);
+    }
+}
