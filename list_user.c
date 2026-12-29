@@ -84,3 +84,15 @@ void tampilUserAll(addressUser head)
         printf("[%d] %s (%s) | %s\n", U->userId, U->nama, U->username, U->tipeAkun);
     }
 }
+
+/* I.S. head valid dan lagu dalam playlist masih hidup.
+   F.S. Pengguna dan relasinya dilepas, star disesuaikan, dan *head menjadi NULL. */
+void freeUsers(addressUser *head)
+{
+    while (*head) {
+        addressUser U = *head;
+        *head = U->nextUser;
+        freePlaylist(U);
+        free(U);
+    }
+}
