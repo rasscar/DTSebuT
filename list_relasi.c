@@ -37,3 +37,28 @@ bool addToFav(addressUser U, addressLagu L)
     L->star++;
     return true;
 }
+
+/* I.S. U boleh NULL dan lagu yang dirujuk relasi masih hidup.
+   F.S. Jika ditemukan, relasi pertama yang cocok dilepas dan star turun satu. */
+bool removeFromFav(addressUser U, int id)
+{
+    addressUserFav F = U ? U->userFavAdd : NULL;
+    while (F && F->laguAdd->idLagu != id) {
+        F = F->next;
+    }
+    if (!F) {
+        return false;
+    }
+
+    if (F->prev) {
+        F->prev->next = F->next;
+    } else {
+        U->userFavAdd = F->next;
+    }
+    if (F->next) {
+        F->next->prev = F->prev;
+    }
+    F->laguAdd->star--;
+    free(F);
+    return true;
+}
