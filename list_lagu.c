@@ -66,3 +66,14 @@ void tampilLaguAll(addressLagu head)
         tampilLagu(L);
     }
 }
+
+/* I.S. Semua indeks serta relasi yang mengacu ke lagu sudah dibebaskan.
+   F.S. Semua lagu dilepas dan *head menjadi NULL. */
+void freeLagu(addressLagu *head)
+{
+    while (*head) {
+        addressLagu lama = *head;
+        *head = lama->nextLagu;
+        free(lama);
+    }
+}
