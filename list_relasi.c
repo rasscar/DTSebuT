@@ -101,3 +101,15 @@ void tampilPlaylistUser(addressUser U)
     long long detik = totalDurasiPlaylist(U);
     printf("Total durasi: %lld:%02lld\n", detik / 60, detik % 60);
 }
+
+/* I.S. U valid dan lagu dalam playlist masih hidup.
+   F.S. Playlist kosong dan star disesuaikan pada setiap lagu terkait. */
+void freePlaylist(addressUser U)
+{
+    while (U->userFavAdd) {
+        addressUserFav F = U->userFavAdd;
+        U->userFavAdd = F->next;
+        F->laguAdd->star--;
+        free(F);
+    }
+}
