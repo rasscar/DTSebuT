@@ -97,3 +97,15 @@ void tampilGenre(addressGenre head)
         printf("%s (%zu lagu)\n", g->namaGenre, countRefs(g->LaguAdd));
     }
 }
+
+/* I.S. Daftar penyanyi boleh kosong.
+   F.S. Daftar penyanyi dan jumlah lagu per penyanyi ditampilkan. */
+void tampilPenyanyi(addressPenyanyi head)
+{
+    if (!head) {
+        puts("Daftar penyanyi kosong.");
+    }
+    for (addressPenyanyi p = head; p; p = p->next) {
+        printf("%s (%zu lagu)\n", p->namaPenyanyi, countRefs(p->laguAdd));
+    }
+}
