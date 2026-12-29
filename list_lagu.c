@@ -34,3 +34,14 @@ addressLagu createLagu(int id, const char *judul, const char *penyanyi,
     }
     return L;
 }
+
+/* I.S. Katalog boleh kosong.
+   F.S. Mengembalikan jumlah lagu. */
+size_t countLagu(addressLagu head)
+{
+    size_t jumlah = 0;
+    for (addressLagu L = head; L; L = L->nextLagu) {
+        jumlah++;
+    }
+    return jumlah;
+}
