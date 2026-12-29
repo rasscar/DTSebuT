@@ -109,3 +109,27 @@ void tampilPenyanyi(addressPenyanyi head)
         printf("%s (%zu lagu)\n", p->namaPenyanyi, countRefs(p->laguAdd));
     }
 }
+
+/* I.S. Daftar referensi boleh kosong dan setiap lagu masih hidup.
+   F.S. Detail lagu pada daftar ditampilkan. */
+static void tampilRefs(addressLaguRef head)
+{
+    if (!head) {
+        puts("Belum ada lagu.");
+    }
+    for (addressLaguRef ref = head; ref; ref = ref->next) {
+        tampilLagu(ref->lagu);
+    }
+}
+
+/* I.S. Daftar genre boleh kosong dan nama valid.
+   F.S. Lagu milik genre atau pesan pencarian ditampilkan. */
+void tampilLaguByGenre(addressGenre head, const char *nama)
+{
+    addressGenre g = findGenre(head, nama);
+    if (g) {
+        tampilRefs(g->LaguAdd);
+    } else {
+        puts("Genre tidak ditemukan.");
+    }
+}
