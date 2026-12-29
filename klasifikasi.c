@@ -168,3 +168,15 @@ void freeGenres(addressGenre *head)
         free(g);
     }
 }
+
+/* I.S. head menunjuk ke daftar penyanyi.
+   F.S. Penyanyi dan referensinya dilepas. Lagu tetap hidup dan *head menjadi NULL. */
+void freePenyanyi(addressPenyanyi *head)
+{
+    while (*head) {
+        addressPenyanyi p = *head;
+        *head = p->next;
+        freeRefs(p->laguAdd);
+        free(p);
+    }
+}
