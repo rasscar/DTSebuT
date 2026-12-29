@@ -1,26 +1,30 @@
-#include "adt.h"
+#include "menu.h"
 
-/* I.S. Program uji menerima argumen eksekusi standar.
-   F.S. Memeriksa tambah, pencarian ID, dan pelepasan katalog sederhana. */
+/* I.S. koleksi valid dan semua daftar masih dapat ditelusuri.
+   F.S. Relasi, indeks, node BST, dan lagu dibebaskan dalam urutan kepemilikan. */
+static void tutupKoleksi(Koleksi *koleksi)
+{
+    freeUsers(&koleksi->users);
+    freeGenres(&koleksi->genres);
+    freePenyanyi(&koleksi->penyanyi);
+    freeBST(&koleksi->katalog);
+    freeLagu(&koleksi->lagu);
+}
+
+/* I.S. Program menerima nol atau satu argumen path dataset.
+   F.S. Menjalankan menu, membebaskan koleksi, lalu mengembalikan status keluar. */
 int main(int argc, char *argv[])
 {
-    (void)argc;
-    (void)argv;
-    addressLagu lagu = NULL;
-    addressBST katalog = NULL;
-    addressGenre genres = NULL;
-    addressPenyanyi penyanyi = NULL;
-    addressLagu baru = createLagu(10, "Peta Langit", "Garis Utara", "Elektronik", 245);
-    if (!addLagu(&lagu, &katalog, &genres, &penyanyi, baru)) {
-        free(baru);
+    if (argc > 2) {
+        fprintf(stderr, "Penggunaan: %s [dataset.txt]\n", argv[0]);
         return EXIT_FAILURE;
     }
-    bool valid = findLagu(lagu, 10) == baru && !findLagu(lagu, 11) &&
-                 bstSearch(katalog, 10) == baru->nodeRating && countLagu(lagu) == 1;
-    tampilLaguAll(lagu);
-    freeGenres(&genres);
-    freePenyanyi(&penyanyi);
-    freeBST(&katalog);
-    freeLagu(&lagu);
-    return valid && !lagu ? EXIT_SUCCESS : EXIT_FAILURE;
+
+    Koleksi koleksi = {NULL, NULL, NULL, NULL, NULL};
+    bool siap = argc == 1 || muatDataset(argv[1], &koleksi);
+    if (siap) {
+        jalankanMenu(&koleksi);
+    }
+    tutupKoleksi(&koleksi);
+    return siap && !ferror(stdin) ? EXIT_SUCCESS : EXIT_FAILURE;
 }
