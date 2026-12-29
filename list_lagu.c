@@ -10,3 +10,27 @@ addressLagu findLagu(addressLagu head, int id)
     }
     return head;
 }
+
+/* I.S. Data lagu berupa string berterminator NUL.
+   F.S. Mengembalikan lagu lepas yang valid atau NULL jika gagal. */
+addressLagu createLagu(int id, const char *judul, const char *penyanyi,
+                       const char *genre, int durasi)
+{
+    if (id <= 0 || durasi <= 0 || !teksValid(judul, MAX_STR) ||
+        !teksValid(penyanyi, MAX_STR) || !teksValid(genre, MAX_SHORT)) {
+        return NULL;
+    }
+
+    addressLagu L = (addressLagu)malloc(sizeof *L);
+    if (L) {
+        L->idLagu = id;
+        strcpy(L->judul, judul);
+        strcpy(L->penyanyi, penyanyi);
+        strcpy(L->genre, genre);
+        L->durasi = durasi;
+        L->star = 0;
+        L->nextLagu = NULL;
+        L->nodeRating = NULL;
+    }
+    return L;
+}
