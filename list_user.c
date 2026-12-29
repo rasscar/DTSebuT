@@ -20,3 +20,27 @@ addressUser findUserById(addressUser head, int id)
     }
     return head;
 }
+
+/* I.S. Semua argumen teks berterminator NUL.
+   F.S. Mengembalikan pengguna lepas dengan playlist kosong atau NULL jika gagal. */
+addressUser createUser(int id, const char *username, const char *pass,
+                       const char *nama, const char *tipe)
+{
+    if (id <= 0 || !teksValid(username, MAX_SHORT) || !teksValid(pass, MAX_SHORT) ||
+        !teksValid(nama, MAX_STR) || !teksValid(tipe, MAX_TIPE)) {
+        return NULL;
+    }
+
+    addressUser U = (addressUser)malloc(sizeof *U);
+    if (U) {
+        U->userId = id;
+        strcpy(U->username, username);
+        strcpy(U->pass, pass);
+        strcpy(U->nama, nama);
+        strcpy(U->tipeAkun, tipe);
+        U->userFavAdd = NULL;
+        U->nextUser = NULL;
+        U->prevUser = NULL;
+    }
+    return U;
+}
