@@ -9,3 +9,31 @@ addressBST bstSearch(addressBST root, int id)
     }
     return root;
 }
+
+/* I.S. L valid, nodeRating NULL, dan root boleh NULL.
+   F.S. Mengembalikan root. Pada keberhasilan, nodeRating menunjuk ke node baru. */
+addressBST bstInsert(addressBST root, addressLagu L)
+{
+    addressBST *tautan = &root;
+    while (*tautan && (*tautan)->idLagu != L->idLagu) {
+        if (L->idLagu < (*tautan)->idLagu) {
+            tautan = &(*tautan)->left;
+        } else {
+            tautan = &(*tautan)->right;
+        }
+    }
+
+    if (!*tautan) {
+        addressBST node = (addressBST)malloc(sizeof *node);
+        if (node) {
+            node->idLagu = L->idLagu;
+            node->jumlahDiputar = 0;
+            node->lagu = L;
+            node->left = NULL;
+            node->right = NULL;
+            *tautan = node;
+            L->nodeRating = node;
+        }
+    }
+    return root;
+}
