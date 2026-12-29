@@ -37,3 +37,10 @@ void getGenreDominan(addressUser U, char *out)
 {
     nilaiDominan(U, out, true);
 }
+
+/* I.S. U boleh NULL dan kapasitas out minimal MAX_STR.
+   F.S. out berisi penyanyi dominan atau string kosong. */
+void getPenyanyiDominan(addressUser U, char *out)
+{
+    nilaiDominan(U, out, false);
+}
