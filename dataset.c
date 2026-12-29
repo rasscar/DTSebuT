@@ -37,3 +37,19 @@ static bool muatLagu(char *kolom[], Koleksi *koleksi)
     }
     return true;
 }
+
+/* I.S. kolom memuat enam field pengguna dan koleksi valid.
+   F.S. Jika data valid, pengguna masuk ke daftar pengguna. */
+static bool muatUser(char *kolom[], Koleksi *koleksi)
+{
+    int id;
+    if (!parseInt(kolom[1], 1, MAX_NILAI_INT, &id)) {
+        return false;
+    }
+    addressUser U = createUser(id, kolom[2], kolom[3], kolom[4], kolom[5]);
+    if (!addUser(&koleksi->users, U)) {
+        free(U);
+        return false;
+    }
+    return true;
+}
