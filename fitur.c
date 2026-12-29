@@ -178,3 +178,16 @@ void tampilLaguSama(addressUser A, addressUser B)
     }
     printf("Total lagu yang sama: %zu\n", jumlah);
 }
+
+/* I.S. A dan B boleh NULL.
+   F.S. Mengembalikan jumlah lagu yang muncul di kedua playlist. */
+size_t countIntersection(addressUser A, addressUser B)
+{
+    size_t jumlah = 0;
+    for (addressUserFav F = A ? A->userFavAdd : NULL; F; F = F->next) {
+        if (inPlaylist(B, F->laguAdd->idLagu)) {
+            jumlah++;
+        }
+    }
+    return jumlah;
+}
