@@ -37,3 +37,15 @@ addressBST bstInsert(addressBST root, addressLagu L)
     }
     return root;
 }
+
+/* I.S. arr cukup untuk semua node dan *n adalah indeks awal yang valid.
+   F.S. Referensi node ditambahkan secara inorder dan *n diperbarui. */
+void collectBST(addressBST root, addressBST *arr, size_t *n)
+{
+    if (root) {
+        collectBST(root->left, arr, n);
+        arr[*n] = root;
+        (*n)++;
+        collectBST(root->right, arr, n);
+    }
+}
