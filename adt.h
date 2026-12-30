@@ -7,6 +7,9 @@
 #include <stdbool.h>
 
 #define MAX_STR 100
+#define MAX_SHORT 50
+#define MAX_TIPE 20
+#define MAX_USERS 256
 
 // <<< sec forward
 typedef struct Lagu         *addressLagu;
@@ -22,10 +25,10 @@ typedef struct PenyanyiNode *addressPenyanyi;
 // ---------- PARENT : USER DATA (doubly linked) ----------
 struct UserData {
     int             userId;
-    char            username[50];
-    char            pass[50];
+    char            username[MAX_SHORT];
+    char            pass[MAX_SHORT];
     char            nama[MAX_STR];
-    char            tipeAkun[20];
+    char            tipeAkun[MAX_TIPE];
     addressUserFav  userFavAdd;
     addressUser     nextUser;
     addressUser     prevUser;
@@ -67,7 +70,7 @@ struct LaguRef {
 
 // ---------- HELPER : GENRE (singly linked) ----------
 struct GenreNode {
-    char           namaGenre[50];
+    char           namaGenre[MAX_SHORT];
     addressLaguRef LaguAdd;
     addressGenre   next;
 };
